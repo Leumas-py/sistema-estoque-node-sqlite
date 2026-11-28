@@ -6,159 +6,174 @@
   <title>Controle de Estoque</title>
   <style>
     * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; padding: 24px; background: #0f172a; color: #e2e8f0; }
-    .container { max-width: 960px; margin: 0 auto; display: grid; gap: 20px; }
-    h1 { margin: 0; font-size: 1.6rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 16px; }
-    .card h2 { margin: 0 0 12px; font-size: 1.05rem; color: #f8fafc; }
-    label { display: block; font-size: 0.85rem; color: #94a3b8; margin-top: 10px; }
-    input, select {
-      width: 100%; padding: 8px 10px; margin-top: 4px; border-radius: 6px;
-      border: 1px solid #475569; background: #0f172a; color: #f8fafc;
-    }
-    .acoes { display: flex; gap: 10px; margin-top: 14px; }
-    button {
-      cursor: pointer; border: none; border-radius: 6px; padding: 9px 14px;
-      font-weight: 600; background: #3b82f6; color: #fff;
-    }
-    button:hover { background: #2563eb; }
-    button.saida { background: #dc2626; }
-    button.saida:hover { background: #b91c1c; }
-    button.entrada { background: #16a34a; }
-    button.entrada:hover { background: #15803d; }
-    #aviso { padding: 10px 14px; border-radius: 8px; display: none; font-size: 0.9rem; }
-    #aviso.ok { display: block; background: #14532d; color: #bbf7d0; }
-    #aviso.erro { display: block; background: #7f1d1d; color: #fecaca; }
-    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
-    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #334155; font-size: 0.9rem; }
-    th { color: #94a3b8; font-weight: 600; }
+    body { max-width: 900px; margin: 2rem auto; padding: 0 1rem; background: #f4f6f8; color: #1f2937; }
+    h1 { margin-bottom: 1.5rem; }
+    .card { background: #fff; padding: 1.25rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 1.5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, button { width: 100%; padding: 0.55rem; border: 1px solid #d1d5db; border-radius: 6px; font-size: 0.95rem; }
+    button { background: #2563eb; color: #fff; border: none; font-weight: 600; cursor: pointer; margin-top: 1.35rem; }
+    button:hover { background: #1d4ed8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+    th, td { text-align: left; padding: 0.65rem; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f9fafb; font-size: 0.85rem; text-transform: uppercase; color: #4b5563; }
+    .msg { padding: 0.75rem; border-radius: 6px; margin-bottom: 1rem; display: none; }
+    .msg.erro { background: #fee2e2; color: #991b1b; display: block; }
+    .msg.ok { background: #dcfce7; color: #166534; display: block; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Sistema de Estoque</h1>
-    <div id="aviso"></div>
+  <h1>Sistema de Controle de Estoque</h1>
+  <div id="mensagem" class="msg"></div>
 
-    <div class="grid-2">
-      <form class="card" id="form-cadastro">
-        <h2>Cadastrar produto</h2>
-        <label>Nome do produto
-          <input type="text" name="nome" placeholder="Ex.: Mouse Gamer" required />
-        </label>
-        <label>Código de referência (único)
-          <input type="text" name="codigo" placeholder="Ex.: MOU-002" required />
-        </label>
-        <label>Quantidade inicial
-          <input type="number" name="quantidade" min="0" value="0" required />
-        </label>
-        <label>Preço (R$)
-          <input type="number" name="preco" min="0" step="0.01" value="0" required />
-        </label>
-        <div class="acoes">
-          <button type="submit">Salvar produto</button>
-        </div>
-      </form>
+  <div class="card">
+    <h2>Cadastrar Produto</h2>
+    <form id="form-produto" class="grid">
+      <div>
+        <label for="codigo">Código de referência</label>
+        <input id="codigo" required placeholder="Ex: PROD-001" />
+      </div>
+      <div>
+        <label for="nome">Nome do produto</label>
+        <input id="nome" required placeholder="Ex: Teclado Mecânico" />
+      </div>
+      <div>
+        <label for="preco">Preço (R$)</label>
+        <input id="preco" type="number" step="0.01" min="0" value="0" required />
+      </div>
+      <div>
+        <label for="quantidade">Quantidade inicial</label>
+        <input id="quantidade" type="number" min="0" value="0" required />
+      </div>
+      <div>
+        <button type="submit">Salvar Produto</button>
+      </div>
+    </form>
+  </div>
 
-      <form class="card" id="form-movimentar">
-        <h2>Entrada ou saída</h2>
-        <label>Produto (Código de referência)
-          <select name="codigo" id="select-codigo" required></select>
-        </label>
-        <label>Quantidade
-          <input type="number" name="quantidade" min="1" value="1" required />
-        </label>
-        <div class="acoes">
-          <button type="button" class="entrada" id="btn-entrada">+ Entrada</button>
-          <button type="button" class="saida" id="btn-saida">- Saída</button>
-        </div>
-      </form>
-    </div>
+  <div class="card">
+    <h2>Movimentar Estoque</h2>
+    <form id="form-mov" class="grid">
+      <div>
+        <label for="produtoId">Produto</label>
+        <select id="produtoId" required></select>
+      </div>
+      <div>
+        <label for="tipo">Tipo</label>
+        <select id="tipo">
+          <option value="entrada">Entrada (+)</option>
+          <option value="saida">Saída (-)</option>
+        </select>
+      </div>
+      <div>
+        <label for="qtdMov">Quantidade</label>
+        <input id="qtdMov" type="number" min="1" value="1" required />
+      </div>
+      <div>
+        <button type="submit">Registrar</button>
+      </div>
+    </form>
+  </div>
 
-    <div class="card">
-      <h2>Estoque atual</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Código de referência</th>
-            <th>Quantidade</th>
-            <th>Preço</th>
-            <th>Atualizado em</th>
-          </tr>
-        </thead>
-        <tbody id="tabela-produtos"></tbody>
-      </table>
-    </div>
+  <div class="card">
+    <h2>Inventário Atual</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Código de referência</th>
+          <th>Produto</th>
+          <th>Preço</th>
+          <th>Saldo</th>
+        </tr>
+      </thead>
+      <tbody id="tabela-produtos"></tbody>
+    </table>
   </div>
 
   <script>
-    const avisoEl = document.getElementById('aviso');
-    const tabelaEl = document.getElementById('tabela-produtos');
-    const selectCodigoEl = document.getElementById('select-codigo');
+    const msgEl = document.getElementById('mensagem');
 
-    function mostrarAviso(texto, tipo = 'ok') {
-      avisoEl.textContent = texto;
-      avisoEl.className = tipo;
+    function mostrarMensagem(texto, tipo) {
+      msgEl.textContent = texto;
+      msgEl.className = 'msg ' + tipo;
+      setTimeout(() => { msgEl.className = 'msg'; }, 4000);
     }
 
     async function carregarProdutos() {
       const res = await fetch('/api/produtos');
       const produtos = await res.json();
 
-      selectCodigoEl.innerHTML = produtos.length
-        ? produtos.map(p => `<option value="${p.sku}">${p.sku} — ${p.nome} (${p.quantidade} un.)</option>`).join('')
-        : '<option value="">Nenhum produto cadastrado</option>';
+      const tbody = document.getElementById('tabela-produtos');
+      const select = document.getElementById('produtoId');
+      tbody.innerHTML = '';
+      select.innerHTML = '';
 
-      tabelaEl.innerHTML = produtos.length
-        ? produtos.map(p => `
-            <tr>
-              <td>${p.id}</td>
-              <td>${p.nome}</td>
-              <td><strong>${p.sku}</strong></td>
-              <td>${p.quantidade}</td>
-              <td>R$ ${Number(p.preco).toFixed(2)}</td>
-              <td>${p.atualizado_em}</td>
-            </tr>
-          `).join('')
-        : '<tr><td colspan="6">Nenhum produto no estoque.</td></tr>';
+      produtos.forEach((p) => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${p.codigo}</td>
+          <td>${p.nome}</td>
+          <td>R$ ${Number(p.preco).toFixed(2)}</td>
+          <td><strong>${p.quantidade}</strong></td>
+        `;
+        tbody.appendChild(tr);
+
+        const opt = document.createElement('option');
+        opt.value = p.id;
+        opt.textContent = `${p.codigo} - ${p.nome} (Saldo: ${p.quantidade})`;
+        select.appendChild(opt);
+      });
     }
 
-    document.getElementById('form-cadastro').addEventListener('submit', async (e) => {
+    document.getElementById('form-produto').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const body = Object.fromEntries(new FormData(e.target));
+      const payload = {
+        codigo: document.getElementById('codigo').value,
+        nome: document.getElementById('nome').value,
+        preco: document.getElementById('preco').value,
+        quantidade: document.getElementById('quantidade').value
+      };
+
       const res = await fetch('/api/produtos', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body)
+        body: JSON.stringify(payload)
       });
-      const data = await res.json();
-      if (!res.ok) return mostrarAviso(data.erro, 'erro');
+      const dados = await res.json();
+
+      if (!res.ok) {
+        mostrarMensagem(dados.erro || 'Erro ao cadastrar.', 'erro');
+        return;
+      }
+
       e.target.reset();
-      mostrarAviso(`Produto "${data.nome}" cadastrado com sucesso.`);
+      mostrarMensagem('Produto cadastrado com sucesso!', 'ok');
       carregarProdutos();
     });
 
-    async function movimentar(sinal) {
-      const codigo = selectCodigoEl.value;
-      const qtdInput = document.querySelector('#form-movimentar input[name="quantidade"]');
-      const qtd = Number(qtdInput.value);
-      if (!codigo) return mostrarAviso('Selecione um produto primeiro.', 'erro');
+    document.getElementById('form-mov').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        produtoId: document.getElementById('produtoId').value,
+        tipo: document.getElementById('tipo').value,
+        quantidade: document.getElementById('qtdMov').value
+      };
 
-      const res = await fetch('/api/movimentar', {
+      const res = await fetch('/api/movimentacoes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codigo, quantidade: qtd * sinal })
+        body: JSON.stringify(payload)
       });
-      const data = await res.json();
-      if (!res.ok) return mostrarAviso(data.erro, 'erro');
-      mostrarAviso(`Saldo de "${data.nome}" atualizado para ${data.quantidade} unidades.`);
-      carregarProdutos();
-    }
+      const dados = await res.json();
 
-    document.getElementById('btn-entrada').addEventListener('click', () => movimentar(1));
-    document.getElementById('btn-saida').addEventListener('click', () => movimentar(-1));
+      if (!res.ok) {
+        mostrarMensagem(dados.erro || 'Erro na movimentação.', 'erro');
+        return;
+      }
+
+      mostrarMensagem('Movimentação registrada!', 'ok');
+      carregarProdutos();
+    });
 
     carregarProdutos();
   </script>

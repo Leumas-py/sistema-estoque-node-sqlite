@@ -1,16 +1,12 @@
 {
-  "name": "estoque",
+  "name": "sistema-estoque-node-sqlite",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Sistema de controle de estoque em Node.js e SQLite",
+  "main": "server.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node server.js"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
   "dependencies": {
-    "better-sqlite3": "^13.2.0"
+    "better-sqlite3": "^11.0.0"
   }
 }
