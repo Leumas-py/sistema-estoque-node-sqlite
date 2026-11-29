@@ -23,4 +23,3 @@ A aplicação está hospedada no Render e pode ser acessada diretamente pelo lin
 
 - **Sistema em produção:** https://sistema-estoque-node-sqlite.onrender.com
 
-*(Observação: por utilizar o plano gratuito do Render, o primeiro acesso após um período de inatividade pode levar cerca de 50 segundos para iniciar o servidor.)*
