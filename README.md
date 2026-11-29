@@ -8,7 +8,6 @@ Sistema de controle de estoque desenvolvido em Node.js com SQLite (`better-sqlit
 - Pedro Samuel Vasconcelos Coelho-04206681
 
 ## Como executar
-
 1. Instale as dependências:
    ```bash
    npm install
@@ -18,3 +17,10 @@ Sistema de controle de estoque desenvolvido em Node.js com SQLite (`better-sqlit
 node server.js
 
 ## Acesse http://localhost:3000 no navegador.
+## Acesso Online (Deploy)
+
+A aplicação está hospedada no Render e pode ser acessada diretamente pelo link:
+
+- **Sistema em produção:** https://sistema-estoque-node-sqlite.onrender.com
+
+*(Observação: por utilizar o plano gratuito do Render, o primeiro acesso após um período de inatividade pode levar cerca de 50 segundos para iniciar o servidor.)*
